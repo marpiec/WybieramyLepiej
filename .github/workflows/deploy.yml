@@ -31,7 +31,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           # ftps szyfruje hasło i pliki. Jeśli wdrożenie zgłasza błąd TLS, zmień na: ftp
-          protocol: ftps
+          protocol: ftp
           local-dir: ./public/
           # Na hostingu OVH strona jest serwowana z katalogu www
           server-dir: ./www/
