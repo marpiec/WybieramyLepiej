@@ -1,0 +1,6 @@
+{{/* Nagłówek podstrony: kicker, tytuł (h1) i lead z front matter. */}}
+<div class="hero sub"><div class="wrap">
+  <div class="kicker">{{ .Params.kicker | default .Title }}</div>
+  <h1>{{ .Params.heading | default .Title }}</h1>
+  {{ with .Params.lead }}<p>{{ . }}</p>{{ end }}
+</div></div>

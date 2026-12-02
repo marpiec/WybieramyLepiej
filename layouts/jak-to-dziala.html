@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $p := .Params }}
+{{ partial "subhero.html" . }}
+
+<div class="band"><div class="wrap cols">
+  <div>
+    <h2>Trzy kroki</h2>
+    <ol class="steps">{{ range $p.steps }}<li><b>{{ .title }}</b> {{ .text }}</li>{{ end }}</ol>
+    <div class="prose" style="margin-top:22px">{{ .Content }}</div>
+  </div>
+  <div class="instr">
+    <h3>INFORMACJA – PROPOZYCJA INSTRUKCJI NA KARCIE</h3>
+    <ol>{{ range $p.instruction }}<li>{{ . }}</li>{{ end }}</ol>
+    <div class="scale">{{ range $i, $l := $p.scale }}<div><b>{{ $i }}</b>{{ $l }}</div>{{ end }}</div>
+  </div>
+</div></div>
+
+<div class="band warm"><div class="wrap">
+  <h2>{{ $p.simulator.title }}</h2>
+  <p class="lead">{{ $p.simulator.lead }}</p>
+  <p class="note">Przykład fikcyjny – kandydaci i oceny są wymyślone, by pokazać mechanizm.</p>
+  <div class="sim" id="sim" data-groups="{{ $p.simulator.groups | jsonify }}">
+    <div id="groups"></div>
+    <div class="res">
+      <h3>Jeden krzyżyk (każdy głosuje na faworyta)</h3>
+      <div class="bars" id="bx"></div>
+      <h3>Ocena 0–5 (średnia ocena kandydata)</h3>
+      <div class="bars" id="bs"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap feat">
+  <figure><img src="{{ "img/wybor.webp" | relURL }}" alt="Wyborca łączy świetlnymi liniami kilku kandydatów, którym daje swoje poparcie" loading="lazy" width="1100" height="733"></figure>
+  <div><span class="tag good">Dobrze wiedzieć</span><h2>{{ $p.ranking.title }}</h2><p>{{ $p.ranking.text }}</p><a class="btn r" href="{{ "zalety/" | relURL }}">Poznaj zalety</a></div>
+</div></div>
+{{ end }}

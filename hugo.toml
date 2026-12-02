@@ -1,0 +1,56 @@
+baseURL = "https://wybieramylepiej.pl/"
+locale = "pl-PL"
+defaultContentLanguage = "pl"
+title = "Wybieramy Lepiej"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+enableRobotsTXT = true
+
+[params]
+  description = "Oddolna, ponadpartyjna inicjatywa informacyjna na rzecz głosowania oceną 0–5 zamiast jednego krzyżyka."
+  email = "kontakt@wybieramylepiej.pl"
+  facebook = "https://www.facebook.com/people/Wybieramy-Lepiej/61577047956816/"
+  x = "https://x.com/wybieramylepiej"
+  hashtag = "#WybieramyLepiej"
+  github = "https://github.com/marpiec/WybieramyLepiej"
+  ogImage = "img/og.jpg"
+
+  # Etap 2: licznik „Oceń pomysł” (Supabase). Dopóki false, strona pokazuje
+  # kartę oceny z informacją, że ocenianie ruszy wkrótce, i nie pokazuje wyników.
+  [params.rating]
+    enabled = false
+    endpoint = ""
+    turnstileSiteKey = ""
+
+[menus]
+  [[menus.main]]
+    name = "Start"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Problem"
+    pageRef = "/problem"
+    weight = 20
+  [[menus.main]]
+    name = "Jak to działa"
+    pageRef = "/jak-to-dziala"
+    weight = 30
+  [[menus.main]]
+    name = "Zalety"
+    pageRef = "/zalety"
+    weight = 40
+  [[menus.main]]
+    name = "Pytania"
+    pageRef = "/pytania"
+    weight = 50
+  [[menus.main]]
+    name = "Oceń pomysł"
+    pageRef = "/ocen"
+    weight = 60
+    [menus.main.params]
+      cta = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[minify]
+  minifyOutput = true

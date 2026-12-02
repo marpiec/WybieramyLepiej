@@ -1,0 +1,37 @@
+name: Buduj i wdrażaj na OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.171.0"
+
+      - name: Zbuduj stronę
+        run: hugo --minify
+
+      - name: Wyślij na hosting OVH przez FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # ftps szyfruje hasło i pliki. Jeśli wdrożenie zgłasza błąd TLS, zmień na: ftp
+          protocol: ftps
+          local-dir: ./public/
+          # Na hostingu OVH strona jest serwowana z katalogu www
+          server-dir: ./www/

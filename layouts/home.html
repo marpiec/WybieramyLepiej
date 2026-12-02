@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{- $p := .Params }}
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">{{ $p.kicker }}</div>
+      <h1>{{ $p.heading }}</h1>
+      <p class="slogan">{{ $p.slogan }}</p>
+      <p>{{ $p.lead }}</p>
+      <div class="btns"><a class="btn w" href="{{ "jak-to-dziala/" | relURL }}">Zobacz, jak to działa</a><a class="btn o" href="{{ "ocen/" | relURL }}">Oceń ten pomysł</a></div>
+    </div>
+    <div class="ballot" aria-label="Przykładowa karta do głosowania oceną">
+      <h3>KARTA DO GŁOSOWANIA – PRZYKŁAD</h3>
+      <small>Kliknij liczbę przy każdym kandydacie. Puste pole = 0 punktów.</small>
+      <div id="hb">
+        {{- range $i, $c := $p.ballot }}
+        <div class="row"><div class="nm">{{ $c.name }}<em>{{ $c.committee }}</em></div><div class="boxes" role="group" aria-label="Ocena: {{ $c.name }}">{{ range seq 0 5 }}<button class="box" type="button" data-c="{{ $i }}" data-n="{{ . }}" aria-pressed="false" aria-label="{{ . }} punktów">{{ . }}</button>{{ end }}</div></div>
+        {{- end }}
+      </div>
+      <div class="sum" id="hsum" aria-live="polite">Nie musisz wybierać „mniejszego zła”. Oceń każdego tak, jak naprawdę uważasz.</div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>{{ $p.question.title }}</h2>
+      <ul class="qs">{{ range $p.question.items }}<li>{{ . }}</li>{{ end }}</ul>
+      <div class="lead prose">{{ .Content }}</div>
+    </div>
+    <figure class="aside" style="margin:0"><img src="{{ "img/krzyzyk-vs-ocena.webp" | relURL }}" alt="Po lewej karta z jednym krzyżykiem w szarych barwach, po prawej karta z ocenami gwiazdkowymi przy każdym kandydacie" width="1100" height="733"><figcaption class="in note">Jeden krzyżyk albo ocena każdego kandydata – ta sama karta, zupełnie inna informacja.</figcaption></figure>
+  </div>
+</div>
+
+<div class="band warm">
+  <div class="wrap">
+    <h2>Co zyskujemy?</h2>
+    <div class="trio">{{ range $p.gains }}<div><b>{{ .title }}</b>{{ .text }}</div>{{ end }}</div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2>Poznaj argumenty</h2>
+    <div class="grid3">
+      {{- range $p.cards }}
+      <a class="card" href="{{ .link | relURL }}" style="text-decoration:none;color:inherit"><img src="{{ printf "img/%s.webp" .img | relURL }}" alt="{{ .alt }}" loading="lazy" width="1100" height="733"><div class="in"><h3>{{ .title }}</h3><p>{{ .text }}</p><span class="btn g">{{ .button }}</span></div></a>
+      {{- end }}
+    </div>
+  </div>
+</div>
+
+<div class="hero" style="padding-block:clamp(32px,5vw,64px)">
+  <div class="wrap" style="grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)">
+    <div>
+      <h2>{{ $p.closing.title }}</h2>
+      <p>{{ $p.closing.text }}</p>
+      <div class="btns"><a class="btn w" href="{{ "ocen/" | relURL }}">Oceń pomysł</a></div>
+    </div>
+    {{- if site.Params.rating.enabled }}
+    <div class="ballot" style="text-align:center" data-rating-teaser><small>Średnia ocena pomysłu</small><div data-avg style="font-size:56px;font-weight:800;color:#b12a20;line-height:1.1">–</div><small data-count></small></div>
+    {{- else }}
+    <div class="ballot" style="text-align:center"><small>Ocenianie pomysłu</small><div style="font-size:30px;font-weight:800;color:#b12a20;line-height:1.2;margin:8px 0">rusza wkrótce</div><small>Śledź nas na <a href="{{ site.Params.facebook }}">Facebooku</a> i <a href="{{ site.Params.x }}">X</a>.</small></div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

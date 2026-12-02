@@ -1,0 +1,30 @@
+# Konfiguracja serwera Apache na hostingu OVH
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Przekierowanie na HTTPS – odkomentuj DOPIERO, gdy w panelu OVH
+  # certyfikat SSL dla wybieramylepiej.pl będzie aktywny:
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://wybieramylepiej.pl%{REQUEST_URI} [L,R=301]
+
+  # Adres z www przekierowujemy na wersję bez www
+  RewriteCond %{HTTP_HOST} ^www\.wybieramylepiej\.pl$ [NC]
+  RewriteRule ^ %{REQUEST_SCHEME}://wybieramylepiej.pl%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType image/webp .webp

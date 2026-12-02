@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $r := site.Params.rating }}
+{{ partial "subhero.html" . }}
+
+<div class="band"><div class="wrap rate">
+  <div>
+    <form class="ballot flat" id="rform" novalidate data-enabled="{{ $r.enabled }}" data-endpoint="{{ $r.endpoint }}">
+      <h3>KARTA OCENY POMYSŁU</h3>
+      <div class="q">{{ $p.question }}</div>
+      <div class="big boxes" id="rboxes" role="group" aria-label="Twoja ocena pomysłu">{{ range seq 0 5 }}<button class="box" type="button" data-n="{{ . }}" aria-pressed="false" aria-label="Ocena {{ . }}">{{ . }}</button>{{ end }}</div>
+      <div class="lbls"><span>0 – zdecydowanie nie</span><span>5 – zdecydowanie tak</span></div>
+      <div style="display:grid;gap:14px">
+        <label class="fl">Województwo<select id="r-woj"><option value="">Wybierz województwo</option>{{ range $p.wojewodztwa }}<option>{{ .name }}</option>{{ end }}</select></label>
+        <label class="fl">Imię (opcjonalnie)<input type="text" id="r-name" autocomplete="given-name" maxlength="30"></label>
+        <label class="ck"><input type="checkbox" id="r-show"> Zgadzam się na pokazanie mojego imienia na liście ostatnich ocen</label>
+        <label class="hp" aria-hidden="true">Nie wypełniaj<input type="text" id="r-hp" tabindex="-1" autocomplete="off"></label>
+        <button class="btn r" type="submit">Oddaj ocenę</button>
+        <div id="rout" aria-live="polite"></div>
+        <p style="font-size:13px;color:#555;margin:0">{{ $p.privacy | markdownify }}</p>
+      </div>
+    </form>
+  </div>
+  {{- if $r.enabled }}
+  <div class="res" id="results">
+    <div class="kpi"><div><b id="kN">–</b><span>ocen pomysłu</span></div><div><b id="kAvg">–</b><span>średnia ocena (0–5)</span></div><div><b id="kPos">–</b><span>ocen 3 lub wyższych</span></div></div>
+    <h3>Rozkład ocen</h3>
+    <div class="dist" id="dist"></div>
+    <h3 style="margin-top:22px">Oceny według województw</h3>
+    <div class="tiles" id="tiles" data-woj="{{ $p.wojewodztwa | jsonify }}"></div>
+    <h3 style="margin-top:22px">Ostatnie oceny</h3>
+    <ul class="ticker" id="ticker"></ul>
+    <p class="note" style="margin-top:14px">To nie jest sondaż reprezentatywny – oceniają osoby, które odwiedziły stronę.</p>
+  </div>
+  {{- else }}
+  <div class="res">
+    <h3>Wyniki pojawią się tutaj</h3>
+    <div class="soon">{{ $p.soon | markdownify }}</div>
+    <ul style="color:var(--soft);margin-top:16px">
+      <li>liczba ocen i średnia ocena pomysłu,</li>
+      <li>rozkład ocen od 0 do 5 – łącznie z zerami,</li>
+      <li>liczba ocen w każdym województwie,</li>
+      <li>lista ostatnich ocen (imię tylko za zgodą).</li>
+    </ul>
+  </div>
+  {{- end }}
+</div></div>
+
+<div class="band warm"><div class="wrap cols">
+  <div>
+    <h2>Dołącz do rozmowy</h2>
+    <p class="lead">{{ $p.join }}</p>
+    <div class="soc">
+      <a class="btn r" href="{{ site.Params.facebook }}">Facebook</a>
+      <a class="btn g" href="{{ site.Params.x }}">X (@wybieramylepiej)</a>
+    </div>
+    <p style="margin-top:18px"><b>E-mail:</b> {{ site.Params.email }}</p>
+  </div>
+  <figure class="aside" style="margin:0"><img src="{{ "img/spolecznosc.webp" | relURL }}" alt="Grupa obywateli różnych zawodów i pokoleń" loading="lazy" width="1100" height="733"></figure>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <h2>Podziel się ideą</h2>
+  <div class="grid3" id="shares">
+    {{- range $i, $s := $p.shares }}
+    <div><h3>{{ $s.title }}</h3><div class="copy" id="s{{ $i }}">{{ replace (htmlEscape $s.text) "\n" "<br>" | safeHTML }}</div><button class="btn g" type="button" data-copy="s{{ $i }}">Kopiuj tekst</button></div>
+    {{- end }}
+  </div>
+</div></div>
+{{ end }}

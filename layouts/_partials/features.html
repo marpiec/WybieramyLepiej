@@ -1,0 +1,8 @@
+{{/* Lista argumentów z ilustracją na przemian. Wejście: dict "items" (lista z front matter) i "tag" ("bad" lub "good"). */}}
+{{- $tagText := cond (eq .tag "bad") "Wada obecnego systemu" "Zaleta" }}
+{{- range .items }}
+<article class="feat">
+  <figure><img src="{{ printf "img/%s.webp" .img | relURL }}" alt="{{ .alt }}" loading="lazy" width="1100" height="733"></figure>
+  <div class="body"><span class="tag {{ $.tag }}">{{ $tagText }}</span><h2>{{ .title }}</h2>{{ .text | markdownify | printf "<p>%s</p>" | safeHTML }}</div>
+</article>
+{{- end }}

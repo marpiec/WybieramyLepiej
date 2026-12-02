@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $p := .Params }}
+<div class="dz">
+{{ partial "subhero.html" . }}
+
+<div class="band" style="background:var(--band)"><div class="wrap">
+  <h2>{{ $p.facts.title }}</h2>
+  <div class="facts">
+    {{- range $p.facts.items }}
+    <div class="fact"><div class="n">{{ .value }}</div><p>{{ .text | markdownify }}</p></div>
+    {{- end }}
+  </div>
+  <p class="note" style="margin-top:14px">{{ $p.facts.note }}</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+  {{ partial "features.html" (dict "items" $p.items "tag" "bad") }}
+</div></div>
+
+<div class="band" style="background:var(--band)"><div class="wrap">
+  <h2>{{ $p.who.title }}</h2>
+  <p class="lead" style="color:var(--soft)">{{ $p.who.lead }}</p>
+  <div class="who">
+    <div class="plus"><h3>Zyskują</h3><ul>{{ range $p.who.gain }}<li>{{ . }}</li>{{ end }}</ul></div>
+    <div class="minus"><h3>Tracą</h3><ul>{{ range $p.who.lose }}<li>{{ . }}</li>{{ end }}</ul></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap" style="text-align:center">
+  <h2>To nie musi tak wyglądać.</h2>
+  <p style="margin:0 auto 1em;color:var(--soft)">Zbudujmy system, w którym nie trzeba wybierać mniejszego zła.</p>
+  <div class="btns" style="justify-content:center"><a class="btn r" href="{{ "jak-to-dziala/" | relURL }}">Jak działa głosowanie oceną</a><a class="btn g" href="{{ "zalety/" | relURL }}">Zalety zmiany</a></div>
+</div></div>
+</div>
+{{ end }}

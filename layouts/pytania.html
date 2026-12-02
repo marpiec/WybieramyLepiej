@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "subhero.html" . }}
+<div class="band"><div class="wrap cols">
+  <div>
+    {{- range $i, $f := .Params.faq }}
+    <details{{ if eq $i 0 }} open{{ end }}><summary>{{ $f.q }}</summary>{{ $f.a | markdownify | printf "<p>%s</p>" | safeHTML }}</details>
+    {{- end }}
+  </div>
+  <figure class="aside" style="margin:0"><img src="{{ "img/rozmowa.webp" | relURL }}" alt="Różnorodna grupa obywateli rozmawia ze sobą" loading="lazy" width="1100" height="733"><figcaption class="in note">Chcesz zadać pytanie, którego tu nie ma? Napisz do nas: {{ site.Params.email }}</figcaption></figure>
+</div></div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "subhero.html" . }}
+<div class="band"><div class="wrap">
+  {{ partial "features.html" (dict "items" .Params.items "tag" "good") }}
+</div></div>
+<div class="band warm"><div class="wrap" style="text-align:center">
+  <h2>Masz wątpliwości? To dobrze.</h2>
+  <p style="margin:0 auto 1em">Zebraliśmy najczęstsze pytania – także te krytyczne.</p>
+  <div class="btns" style="justify-content:center"><a class="btn r" href="{{ "pytania/" | relURL }}">Pytania i odpowiedzi</a></div>
+</div></div>
+{{ end }}

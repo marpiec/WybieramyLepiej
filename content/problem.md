@@ -1,0 +1,63 @@
+---
+title: "Problem"
+layout: "problem"
+description: "Jeden krzyżyk marnuje głosy, nagradza straszenie i dzieli kraj na pół. Zobacz siedem wad obecnego sposobu głosowania."
+kicker: "Problem"
+heading: "Jeden krzyżyk. Siedem powodów, by mieć go dość."
+lead: "W wyborach prezydenckich, do Senatu czy na wójta, burmistrza i prezydenta miasta możesz wskazać tylko jedną osobę. Ta niewinnie wyglądająca zasada marnuje głosy, nagradza straszenie i dzieli kraj na pół."
+
+facts:
+  title: "Liczby z ostatnich wyborów prezydenckich"
+  note: "Przytaczamy liczby wyłącznie jako ilustrację działania systemu – nie oceniamy kandydatów ani ugrupowań."
+  items:
+    - value: "≈ 39%"
+      text: "głosów w I turze 2025 r. oddano na kandydatów, którzy nie weszli do II tury. Dwaj finaliści mieli razem 60,90% (31,36% + 29,54%). **Dane rzeczywiste, PKW.**"
+    - value: "50,89%"
+      text: "tyle uzyskał zwycięzca w II turze 1 czerwca 2025 r., wobec 49,11% kontrkandydata. **Dane rzeczywiste, PKW.**"
+    - value: "2 razy"
+      text: "idziemy do urn, jeśli nikt nie przekroczy połowy ważnych głosów – II tura odbywa się 14 dni później (Konstytucja RP, art. 127 ust. 4–5)."
+
+items:
+  - img: "zmarnowane"
+    alt: "Pusta urna i rozsypane karty wpadające do dziury w podłodze"
+    title: "Twój głos ląduje w koszu"
+    text: "Głosy oddane na kandydatów, którzy przegrali, nie mają żadnego wpływu na wynik. W I turze wyborów prezydenckich 2025 r. dotyczyło to około 39% głosujących. Wiele osób słusznie czuje, że ich głos „nic nie znaczył”."
+  - img: "mniejsze-zlo"
+    alt: "Wyborca w półmroku wrzuca kartę do urny, odwrócony plecami do kandydatki w ciepłym świetle"
+    title: "Głosujesz przeciw, nie za"
+    text: "Zamiast na ulubionego kandydata głosujemy na tego, kto „ma szansę wygrać”, by nie zmarnować głosu. Wynik wyborów zniekształca więc rzeczywiste preferencje społeczeństwa, a kandydaci spoza dwóch największych obozów są z góry spisywani na straty."
+  - img: "podzial"
+    alt: "Dwie skłócone grupy ludzi rozdzielone ogniem, nad nimi pęknięte serce i zerwany most"
+    title: "Konflikt jest wpisany w reguły"
+    text: "Gdy można wskazać tylko jedną osobę, najprostszą strategią jest podział świata na „my” i „oni”. System „zwycięzca bierze wszystko” nie tylko utrwala polaryzację – on ją generuje, bo nagradza mobilizację przeciw rywalowi zamiast szukania wspólnego gruntu."
+  - img: "negatywna-kampania"
+    alt: "Polityk krzyczy przez megafon, nad nim czarna chmura z błyskawicami, obok zatroskani ludzie"
+    title: "Wystarczy obrzydzić rywala"
+    text: "Polityk nie musi zdobywać szerokiego poparcia – wystarczy, że skutecznie zniechęci do konkurenta. Negatywna kampania często opłaca się bardziej niż merytoryczna debata, a wyborcy coraz częściej głosują „przeciw”, a nie „za”."
+  - img: "51-49"
+    alt: "Większość smutnych ludzi pod napisem 49 procent i jedna osoba na podium w świetle pod napisem 51 procent"
+    title: "51% bierze wszystko"
+    text: "Kandydat może objąć urząd, mając minimalną przewagę, nawet jeśli niemal połowa głosujących jest mu zdecydowanie przeciwna. Wynik „51 do 49” nie mówi, czy zwycięzca jest akceptowalny dla tych, którzy na niego nie głosowali."
+  - img: "hustawka"
+    alt: "Dwóch polityków na rozpadającej się huśtawce nad zaniepokojonymi obywatelami"
+    title: "Huśtawka zamiast kursu"
+    text: "Niewielka zmiana nastrojów może całkowicie odwrócić kierunek państwa. To utrudnia długofalowe reformy i sprawia, że każda kampania jest przedstawiana jako ostateczne starcie o wszystko."
+  - img: "manipulacja"
+    alt: "Postać pociągająca za sznurki marionetki nad grupą zmartwionych ludzi"
+    title: "Twój głos jako amunicja"
+    text: "Obecny system nie pozwala wyrazić pełni preferencji. Straszenie „gorszym wyborem” mobilizuje elektorat i zniechęca do głosowania na alternatywy – dzięki temu te same ugrupowania mogą utrzymywać się u władzy niezależnie od realnego poparcia."
+
+who:
+  title: "Komu opłaca się obecny system?"
+  lead: "Nie chodzi o żadną konkretną partię. Te same reguły działają na korzyść każdego, kto jest akurat duży – niezależnie od barw."
+  gain:
+    - "Największe obozy polityczne – bo głos na kogokolwiek innego „się marnuje”."
+    - "Kampanie oparte na strachu – bo łatwiej zmobilizować „przeciw” niż przekonać „za”."
+    - "Ci, którzy wolą podział od porozumienia – bo podział daje wiernych wyborców."
+    - "Partyjne aparaty – bo nowym ruchom trudno przebić się przez pierwsze wybory."
+  lose:
+    - "Wyborcy, którzy co kilka lat wybierają „mniejsze zło”."
+    - "Kandydaci, których lubi wielu, ale nikt nie stawia na nich jedynego krzyżyka."
+    - "Rodziny i znajomi skłóceni przez politykę „my albo oni”."
+    - "Państwo, które co kampanię zmienia kurs o 180 stopni."
+---

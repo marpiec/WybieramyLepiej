@@ -1,0 +1,24 @@
+# Źródła danych i przepisów wyświetlane w stopce każdej podstrony.
+- text: "Konstytucja RP, art. 127"
+  links:
+    - { label: "lexlege.pl", url: "https://lexlege.pl/konstytucja-rzeczypospolitej-polskiej/art-127/" }
+- text: "Kodeks wyborczy (Dz.U. 2025 poz. 365 t.j.), dział IV – wybory do Senatu"
+  links:
+    - { label: "lexlege.pl", url: "https://lexlege.pl/kodeks-wyborczy/dzial-iv-wybory-do-senatu/5193/" }
+    - { label: "senat.edu.pl", url: "https://senat.edu.pl/assets/Edukacja/Publikacje/pliki/noty/jak-wybierani-03-24.pdf" }
+- text: "Wyniki I tury wyborów prezydenckich 2025 (PKW)"
+  links:
+    - { label: "tvn24.pl", url: "https://tvn24.pl/polska/wyniki-wyborow-prezydenckich-2025-kto-wygral-dane-pkw-st8467822" }
+- text: "Wyniki II tury wyborów prezydenckich 2025 (PKW)"
+  links:
+    - { label: "interia.pl", url: "https://wydarzenia.interia.pl/wybory/prezydenckie/news-frekwencja-w-wyborach-prezydenckich-pobito-rekord-sprzed-30,nId,21823743" }
+- text: "Fargo: głosowanie aprobujące od 2018 r. (63,52% za) i zakaz stanowy w 2025 r."
+  links:
+    - { label: "ndlegis.gov", url: "https://ndlegis.gov/sites/default/files/resource/69-2025/library/hb1297.pdf" }
+    - { label: "reformfargo.org", url: "https://reformfargo.org/" }
+- text: "St. Louis i poprawka nr 7 w Missouri (2024)"
+  links:
+    - { label: "ballotpedia.org", url: "https://ballotpedia.org/Missouri_Require_Citizenship_to_Vote_and_Prohibit_Ranked-Choice_Voting_Amendment_(2024)" }
+- text: "Historia i zastosowania głosowania oceną"
+  links:
+    - { label: "Wikipedia: Score voting", url: "https://en.wikipedia.org/wiki/Score_voting" }

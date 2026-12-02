@@ -1,0 +1,28 @@
+---
+title: "Pytania"
+layout: "pytania"
+description: "Pytania i odpowiedzi o głosowaniu oceną – także krytyczne: Konstytucja, progi akceptacji i sprzeciwu, taktyka 5/0, przykłady z zagranicy i argumenty przeciwników."
+kicker: "Pytania i odpowiedzi"
+heading: "Uczciwie o zaletach i ograniczeniach"
+lead: "Żaden system wyborczy nie jest idealny. Poniżej odpowiadamy na pytania, które słyszymy najczęściej."
+
+faq:
+  - q: "Których wyborów dotyczy propozycja?"
+    a: "Wszystkich wyborów, w których wybieramy jedną osobę: prezydenta, senatorów (100 okręgów jednomandatowych), wójtów, burmistrzów i prezydentów miast. Najłatwiej pokazać ją na przykładzie wyborów prezydenckich – każdy zna kartę z jednym krzyżykiem i drugą turą. Wybory do Sejmu są proporcjonalne i rządzą się innymi zasadami."
+  - q: "Czy do zmiany potrzebna jest nowelizacja Konstytucji?"
+    a: "W przypadku prezydenta – tak. Art. 127 ust. 4 Konstytucji wymaga, by zwycięzca uzyskał więcej niż połowę ważnie oddanych głosów, a w przeciwnym razie przewiduje II turę. Zasady wyborów do Senatu i wyborów samorządowych określa Kodeks wyborczy, więc tam wystarczyłaby zmiana ustawy."
+  - q: "Co, jeśli wygra ktoś, kogo większość zdecydowanie odrzuca?"
+    a: "W podstawowej wersji wygrywa najwyższa suma punktów – i to zwykle wystarcza, bo kandydat z wieloma zerami ma niską sumę. Można jednak dodać jeden z dwóch prostych bezpieczników. **Próg akceptacji:** wygrać może tylko kandydat, który od co najmniej połowy wyborców dostał ocenę 3 lub wyższą. **Próg sprzeciwu:** kandydat, którego ponad połowa wyborców oceniła na 0, odpada niezależnie od sumy. Oba warianty traktujemy jako opcje do dyskusji, nie jako warunek konieczny."
+  - q: "Czy nie opłaca się po prostu dać 5 faworytowi i 0 wszystkim innym?"
+    a: "Możesz tak zagłosować i jest to w pełni ważny głos. Krytycy zwracają uwagę, że taka taktyka „wszystko albo nic” zbliża głosowanie oceną do głosowania aprobującego (tak/nie dla każdego). Zwolennicy odpowiadają, że nawet wtedy możesz poprzeć kilku kandydatów naraz, a szczera ocena faworyta nigdy mu nie szkodzi – czego nie da się powiedzieć o jednym krzyżyku."
+  - q: "Czy liczenie głosów nie będzie zbyt skomplikowane?"
+    a: "Komisja zapisuje oceny dla każdego kandydata i je sumuje. Jest więcej liczb do wpisania niż dziś, ale nie ma kolejnych rund ani przeliczeń. Wymagałoby to jednak nowego wzoru karty, protokołów i szkoleń dla komisji."
+  - q: "Czy przy jednej turze zwycięzca będzie miał mandat większości?"
+    a: "Inaczej rozumiany. Zamiast „ponad połowy głosów w II turze między dwiema osobami” zwycięzca ma najwyższą łączną ocenę wszystkich wyborców – także tych, dla których nie był pierwszym wyborem. Kto chce dodatkowej gwarancji szerokiego poparcia, może sięgnąć po próg akceptacji opisany wyżej."
+  - q: "Czy to gdzieś działa?"
+    a: "Elementy oceniania stosowano i stosuje się w wielu miejscach. Republika Wenecka przez stulecia wybierała dożów w procedurze, której ostatni etap – według historyków – polegał na osobnym ocenianiu każdego kandydata (za, przeciw lub wstrzymanie się). Na Łotwie wyborcy w wyborach do Saeimy mogą przy kandydatach z wybranej listy postawić „plus” lub ich skreślić. Amerykańska Akademia Filmowa używa ważonego głosowania oceną (0–10) przy wyłanianiu nominacji za efekty specjalne. Bliskie głosowanie aprobujące (tak/nie przy każdym kandydacie) wprowadziły miasta Fargo (2018, 63,52% głosów za w referendum) i St. Louis (2020)."
+  - q: "Jakie są argumenty przeciwników?"
+    a: "W Dakocie Północnej władze stanowe w 2025 r. zakazały metody stosowanej w Fargo. Jej krytyk argumentował, że system wyłania „bezbarwnych” kandydatów zamiast wyrazistych liderów; sekretarz stanu przyznał, że w Fargo nie spowodował problemów administracyjnych, ale opowiadał się za jednolitymi zasadami w całym stanie. W Missouri poprawka z 2024 r. zakazała podobnych metod, z wyjątkiem St. Louis. Przeciwnicy podnoszą też, że nowe karty mogą być mylące i prowadzić do błędów. Zwolennicy odpowiadają, że „kandydaci porozumienia” to cel, a nie wada, a mylność karty można ograniczyć dobrą instrukcją."
+  - q: "Kto za tym stoi?"
+    a: "Wybieramy Lepiej to oddolna, nieformalna inicjatywa informacyjna. Nie jesteśmy związani z żadną partią ani organizacją. Chcemy, żeby jak najwięcej osób – z różnych środowisk i o różnych poglądach – dowiedziało się, że istnieje alternatywa dla jednego krzyżyka. Napisz do nas: kontakt@wybieramylepiej.pl."
+---
