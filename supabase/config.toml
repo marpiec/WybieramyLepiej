@@ -1,0 +1,7 @@
+# Konfiguracja Supabase CLI dla projektu Wybieramy Lepiej.
+project_id = "wybieramylepiej"
+
+[functions.oceny]
+# Funkcja jest publiczna (strona wywołuje ją bez logowania).
+# Ochronę zapewnia Turnstile, walidacja danych i brak bezpośredniego dostępu do tabeli.
+verify_jwt = false

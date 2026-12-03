@@ -5,7 +5,7 @@
 
 <div class="band"><div class="wrap rate">
   <div>
-    <form class="ballot flat" id="rform" novalidate data-enabled="{{ $r.enabled }}" data-endpoint="{{ $r.endpoint }}">
+    <form class="ballot flat" id="rform" novalidate data-enabled="{{ $r.enabled }}" data-endpoint="{{ $r.endpoint }}" data-sitekey="{{ $r.turnstileSiteKey }}">
       <h3>KARTA OCENY POMYSŁU</h3>
       <div class="q">{{ $p.question }}</div>
       <div class="big boxes" id="rboxes" role="group" aria-label="Twoja ocena pomysłu">{{ range seq 0 5 }}<button class="box" type="button" data-n="{{ . }}" aria-pressed="false" aria-label="Ocena {{ . }}">{{ . }}</button>{{ end }}</div>
@@ -15,6 +15,7 @@
         <label class="fl">Imię (opcjonalnie)<input type="text" id="r-name" autocomplete="given-name" maxlength="30"></label>
         <label class="ck"><input type="checkbox" id="r-show"> Zgadzam się na pokazanie mojego imienia na liście ostatnich ocen</label>
         <label class="hp" aria-hidden="true">Nie wypełniaj<input type="text" id="r-hp" tabindex="-1" autocomplete="off"></label>
+        <div id="ts"></div>
         <button class="btn r" type="submit">Oddaj ocenę</button>
         <div id="rout" aria-live="polite"></div>
         <p style="font-size:13px;color:#555;margin:0">{{ $p.privacy | markdownify }}</p>
@@ -22,15 +23,16 @@
     </form>
   </div>
   {{- if $r.enabled }}
-  <div class="res" id="results">
+  <div class="res" id="results" data-endpoint="{{ $r.endpoint }}">
+    <div id="rerr" class="soon" hidden></div>
     <div class="kpi"><div><b id="kN">–</b><span>ocen pomysłu</span></div><div><b id="kAvg">–</b><span>średnia ocena (0–5)</span></div><div><b id="kPos">–</b><span>ocen 3 lub wyższych</span></div></div>
     <h3>Rozkład ocen</h3>
     <div class="dist" id="dist"></div>
     <h3 style="margin-top:22px">Oceny według województw</h3>
     <div class="tiles" id="tiles" data-woj="{{ $p.wojewodztwa | jsonify }}"></div>
     <h3 style="margin-top:22px">Ostatnie oceny</h3>
-    <ul class="ticker" id="ticker"></ul>
-    <p class="note" style="margin-top:14px">To nie jest sondaż reprezentatywny – oceniają osoby, które odwiedziły stronę.</p>
+    <ul class="ticker" id="ticker" aria-live="polite"></ul>
+    <p class="note" style="margin-top:14px">{{ $p.resultsNote }}</p>
   </div>
   {{- else }}
   <div class="res">

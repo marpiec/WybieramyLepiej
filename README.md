@@ -23,6 +23,7 @@ data/zrodla.yaml  źródła danych i przepisów w stopce
 layouts/          szablony HTML (baseof = nagłówek i stopka wspólne dla wszystkich stron)
 static/           obrazki, czcionki, CSS, JS, .htaccess
 hugo.toml         konfiguracja: adres, menu, e-mail, linki do FB i X, przełącznik licznika
+supabase/         licznik „Oceń pomysł”: schemat bazy (migrations/) i funkcja Edge (functions/oceny/)
 ```
 
 ## Edycja treści
@@ -53,12 +54,47 @@ hugo server
 4. **Uruchom wdrożenie**: zakładka *Actions → Buduj i wdrażaj na OVH → Run workflow* (albo po prostu zrób push do `main`).
 5. **Włącz HTTPS**: w panelu hostingu OVH aktywuj certyfikat SSL (Let's Encrypt) dla domeny. Gdy zadziała `https://wybieramylepiej.pl`, odkomentuj przekierowanie na HTTPS w `static/.htaccess`.
 
-Jeśli krok wysyłki zgłasza błąd TLS, w `.github/workflows/deploy.yml` zmień `protocol: ftps` na `protocol: ftp`.
+Darmowy hosting OVH nie obsługuje szyfrowanego FTPS, dlatego wdrożenie używa zwykłego FTP. Ustaw unikalne hasło FTP i zmieniaj je co jakiś czas (w panelu OVH i w sekrecie `FTP_PASSWORD`).
+
+## Licznik „Oceń pomysł” – uruchomienie
+
+Licznik działa tak: strona wysyła ocenę do funkcji Edge w Supabase, funkcja sprawdza token Cloudflare Turnstile i dane, a potem zapisuje ocenę w bazie Postgres. Z przeglądarki nie ma bezpośredniego dostępu do tabeli.
+
+**Co zapisujemy:** ocenę 0–5, województwo, daty, imię (tylko za zgodą i po automatycznej moderacji) oraz skrót SHA-256 losowego identyfikatora przeglądarki (żeby można było zmienić ocenę). Nie zapisujemy e-maili ani adresów IP.
+
+**Moderacja imion:** pokazujemy tylko imiona z rejestru PESEL noszone przez co najmniej 1000 osób (dane.gov.pl, stan na 20.01.2026, plik `supabase/functions/oceny/imiona.json`) oraz popularne zdrobnienia (lista `ZDROBNIENIA` w `index.ts`). Inne imiona nie są zapisywane – ocena liczy się bez imienia. Na stronie nie opisujemy tego mechanizmu wprost, tylko informujemy, że lista jest moderowana automatycznie.
+
+### Krok po kroku
+
+1. **Supabase** – załóż darmowy projekt na [supabase.com](https://supabase.com), region *Central EU (Frankfurt)*.
+2. **Baza** – w projekcie otwórz *SQL Editor*, wklej całą zawartość `supabase/migrations/20261203120000_oceny.sql` i kliknij *Run*.
+3. **Cloudflare Turnstile** – na darmowym koncie Cloudflare: *Turnstile → Add widget*, hostname `wybieramylepiej.pl`, tryb *Managed*. Zapisz **Site Key** (publiczny) i **Secret Key** (tajny).
+4. **Sekret funkcji** – w Supabase: *Edge Functions → Secrets* dodaj `TURNSTILE_SECRET` = Secret Key z Turnstile.
+5. **Wdrożenie funkcji** przez GitHub Actions:
+   - w Supabase: *Account → Access Tokens* utwórz token,
+   - w GitHubie: *Settings → Secrets and variables → Actions*:
+     - zakładka *Secrets*: `SUPABASE_ACCESS_TOKEN` = ten token,
+     - zakładka *Variables*: `SUPABASE_PROJECT_REF` = identyfikator projektu (*Project Settings → General → Project ID*),
+   - *Actions → Wdrażaj funkcję Supabase → Run workflow*. Funkcja wdraża się też sama przy każdej zmianie w `supabase/functions/`.
+   - Alternatywnie z komputera: `supabase functions deploy oceny --project-ref <ID> --no-verify-jwt`.
+6. **Włączenie na stronie** – w `hugo.toml`:
+   ```toml
+   [params.rating]
+     enabled = true
+     endpoint = "https://<ID-projektu>.supabase.co/functions/v1/oceny"
+     turnstileSiteKey = "<Site Key z Turnstile>"
+   ```
+   Commit i push – strona przebuduje się sama.
+7. **Sprawdzenie** – otwórz `https://<ID-projektu>.supabase.co/functions/v1/oceny` w przeglądarce: powinien pojawić się JSON ze statystykami. Potem oceń pomysł na stronie.
+
+Do testów lokalnych Cloudflare udostępnia klucze, które zawsze przechodzą weryfikację: Site Key `1x00000000000000000000AA`, Secret Key `1x0000000000000000000000000000000AA`. Nie używaj ich na stronie produkcyjnej.
+
+**Uwaga:** darmowe projekty Supabase mogą zostać wstrzymane po dłuższym okresie bez aktywności – sprawdź aktualne zasady w panelu Supabase. Gdy strona jest regularnie odwiedzana, funkcja co chwilę odpytuje bazę.
 
 ## Etapy
 
-1. ✅ Strona z treściami, wdrożenie na OVH – licznik wyłączony (`[params.rating] enabled = false` w `hugo.toml`).
-2. ⏳ Licznik „Oceń pomysł”: ocena 0–5, województwo, data i imię (tylko z białej listy imion z rejestru PESEL i za zgodą). Zapis przez funkcję w Supabase (UE) z weryfikacją Cloudflare Turnstile, honeypot, jedna ocena na przeglądarkę. Bez e-maila i bez adresów IP.
+1. ✅ Strona z treściami, wdrożenie na OVH.
+2. ✅ Licznik „Oceń pomysł” – kod gotowy, do uruchomienia wg instrukcji wyżej (`[params.rating] enabled = true` w `hugo.toml`).
 3. ⏳ Ogłoszenie na [Facebooku](https://www.facebook.com/people/Wybieramy-Lepiej/61577047956816/) i [X](https://x.com/wybieramylepiej).
 
 ## Zasady treści

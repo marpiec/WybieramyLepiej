@@ -59,7 +59,7 @@
       <div class="btns"><a class="btn w" href="{{ "ocen/" | relURL }}">Oceń pomysł</a></div>
     </div>
     {{- if site.Params.rating.enabled }}
-    <div class="ballot" style="text-align:center" data-rating-teaser><small>Średnia ocena pomysłu</small><div data-avg style="font-size:56px;font-weight:800;color:#b12a20;line-height:1.1">–</div><small data-count></small></div>
+    <div class="ballot" style="text-align:center" data-rating-teaser data-endpoint="{{ site.Params.rating.endpoint }}"><small>Średnia ocena pomysłu</small><div data-avg style="font-size:56px;font-weight:800;color:#b12a20;line-height:1.1">–</div><small data-count></small></div>
     {{- else }}
     <div class="ballot" style="text-align:center"><small>Ocenianie pomysłu</small><div style="font-size:30px;font-weight:800;color:#b12a20;line-height:1.2;margin:8px 0">rusza wkrótce</div><small>Śledź nas na <a href="{{ site.Params.facebook }}">Facebooku</a> i <a href="{{ site.Params.x }}">X</a>.</small></div>
     {{- end }}
