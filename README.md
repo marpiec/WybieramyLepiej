@@ -76,7 +76,7 @@ Licznik działa tak: strona wysyła ocenę do funkcji Edge w Supabase, funkcja s
      - zakładka *Secrets*: `SUPABASE_ACCESS_TOKEN` = ten token,
      - zakładka *Variables*: `SUPABASE_PROJECT_REF` = identyfikator projektu (*Project Settings → General → Project ID*),
    - *Actions → Wdrażaj funkcję Supabase → Run workflow*. Funkcja wdraża się też sama przy każdej zmianie w `supabase/functions/`.
-   - Alternatywnie z komputera: `supabase functions deploy oceny --project-ref <ID> --no-verify-jwt`.
+   - Alternatywnie z komputera: `supabase functions deploy oceny --remote=<ID> --no-verify-jwt`.
 6. **Włączenie na stronie** – w `hugo.toml`:
    ```toml
    [params.rating]

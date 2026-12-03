@@ -17,4 +17,4 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
-      - run: supabase functions deploy oceny --project-ref "${{ vars.SUPABASE_PROJECT_REF }}" --no-verify-jwt
+      - run: supabase functions deploy oceny --remote="${{ vars.SUPABASE_PROJECT_REF }}" --no-verify-jwt --yes
