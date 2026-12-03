@@ -1,7 +1,7 @@
 ---
 title: "Wybieramy Lepiej"
-description: "Oceniamy wszystko. Czas oceniać też kandydatów. Głosowanie oceną 0–5 zamiast jednego krzyżyka – oddolna, ponadpartyjna inicjatywa informacyjna."
-kicker: "Oddolna, ponadpartyjna inicjatywa informacyjna"
+description: "Oceniamy wszystko. Czas oceniać też kandydatów. Głosowanie oceną 0–5 zamiast jednego krzyżyka – oddolna, niezależna inicjatywa informacyjna."
+kicker: "Oddolna, niezależna inicjatywa informacyjna"
 heading: "Wybierajmy lepiej. Żeby każdy głos miał znaczenie i budował jedność."
 slogan: "Oceniamy wszystko. Czas oceniać też kandydatów."
 lead: "Zamiast jednego krzyżyka – ocena każdego kandydata w skali od 0 do 5, gdzie 0 oznacza „zdecydowanie nie”. Głosowanie oceną to sposób wybierania, w którym nie trzeba szukać mniejszego zła."

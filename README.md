@@ -1,6 +1,6 @@
 # Wybieramy Lepiej
 
-Strona oddolnej, ponadpartyjnej inicjatywy informacyjnej na rzecz **głosowania oceną 0–5** zamiast jednego krzyżyka – [wybieramylepiej.pl](https://wybieramylepiej.pl).
+Strona oddolnej, niezależnej inicjatywy informacyjnej na rzecz **głosowania oceną 0–5** zamiast jednego krzyżyka – [wybieramylepiej.pl](https://wybieramylepiej.pl).
 
 Kod strony jest otwarty: każdy może sprawdzić, co zbieramy i jak liczymy oceny.
 

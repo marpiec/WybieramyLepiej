@@ -6,7 +6,7 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 enableRobotsTXT = true
 
 [params]
-  description = "Oddolna, ponadpartyjna inicjatywa informacyjna na rzecz głosowania oceną 0–5 zamiast jednego krzyżyka."
+  description = "Oddolna, niezależna inicjatywa informacyjna na rzecz głosowania oceną 0–5 zamiast jednego krzyżyka."
   email = "kontakt@wybieramylepiej.pl"
   facebook = "https://www.facebook.com/people/Wybieramy-Lepiej/61577047956816/"
   x = "https://x.com/wybieramylepiej"
