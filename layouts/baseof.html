@@ -21,7 +21,8 @@
 <meta name="twitter:site" content="@wybieramylepiej">
 <link rel="icon" href="{{ "img/favicon.png" | relURL }}">
 <link rel="preload" href="{{ "fonts/manrope-latin-800-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+{{- $css := resources.Get "css/style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -59,6 +60,7 @@
     </div>
   </div>
 </footer>
-<script src="{{ "js/app.js" | relURL }}" defer></script>
+{{- $js := resources.Get "js/app.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>
 </html>

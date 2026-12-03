@@ -7,7 +7,7 @@ Kod strony jest otwarty: każdy może sprawdzić, co zbieramy i jak liczymy ocen
 ## Jak to jest zbudowane
 
 - **[Hugo](https://gohugo.io/)** – generator stron statycznych, bez bazy danych i bez frameworków JS.
-- **Własny motyw** w `layouts/`, style w `static/css/style.css`, skrypty w `static/js/app.js`.
+- **Własny motyw** w `layouts/`, style w `assets/css/style.css`, skrypty w `assets/js/app.js` (Hugo dodaje do nazw plików skrót zawartości, więc po każdej zmianie przeglądarki pobierają nową wersję).
 - **Czcionka Manrope** hostowana lokalnie (`static/fonts/`) – strona nie łączy się z Google Fonts ani innymi serwisami zewnętrznymi, więc nie potrzebuje banera ciasteczek.
 - **Wdrożenie**: każdy push do gałęzi `main` buduje stronę w GitHub Actions i wysyła ją przez FTP na hosting OVH.
 
@@ -21,7 +21,8 @@ content/          treści podstron (Markdown + front matter) – tu edytujesz te
   ocen.md           „Oceń pomysł”, województwa, gotowe posty do kopiowania
 data/zrodla.yaml  źródła danych i przepisów w stopce
 layouts/          szablony HTML (baseof = nagłówek i stopka wspólne dla wszystkich stron)
-static/           obrazki, czcionki, CSS, JS, .htaccess
+assets/           CSS i JS (przetwarzane przez Hugo)
+static/           obrazki, czcionki, .htaccess
 hugo.toml         konfiguracja: adres, menu, e-mail, linki do FB i X, przełącznik licznika
 supabase/         licznik „Oceń pomysł”: schemat bazy (migrations/) i funkcja Edge (functions/oceny/)
 ```
@@ -52,7 +53,7 @@ hugo server
    - `FTP_USERNAME` – login FTP,
    - `FTP_PASSWORD` – hasło FTP.
 4. **Uruchom wdrożenie**: zakładka *Actions → Buduj i wdrażaj na OVH → Run workflow* (albo po prostu zrób push do `main`).
-5. **Włącz HTTPS**: w panelu hostingu OVH aktywuj certyfikat SSL (Let's Encrypt) dla domeny. Gdy zadziała `https://wybieramylepiej.pl`, odkomentuj przekierowanie na HTTPS w `static/.htaccess`.
+5. **HTTPS**: certyfikat SSL (Let's Encrypt) aktywuje się w panelu hostingu OVH. Przekierowanie z http na https jest w `static/.htaccess`.
 
 Darmowy hosting OVH nie obsługuje szyfrowanego FTPS, dlatego wdrożenie używa zwykłego FTP. Ustaw unikalne hasło FTP i zmieniaj je co jakiś czas (w panelu OVH i w sekrecie `FTP_PASSWORD`).
 
