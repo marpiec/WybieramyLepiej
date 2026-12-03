@@ -17,9 +17,9 @@ enableRobotsTXT = true
   # Etap 2: licznik „Oceń pomysł” (Supabase). Dopóki false, strona pokazuje
   # kartę oceny z informacją, że ocenianie ruszy wkrótce, i nie pokazuje wyników.
   [params.rating]
-    enabled = false
-    endpoint = ""
-    turnstileSiteKey = ""
+    enabled = true
+    endpoint = "https://ewpuyyhlqllepmmkyiiv.supabase.co/functions/v1/oceny"
+    turnstileSiteKey = "0x4AAAAAAGeNs1Cmo9YJeYIk"
 
 [menus]
   [[menus.main]]
